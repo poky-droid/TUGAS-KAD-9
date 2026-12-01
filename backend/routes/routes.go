@@ -23,5 +23,9 @@ func SetupRoutes() {
 	http.HandleFunc("/api/dashboard", controllers.DashboardHandler)
 	http.HandleFunc("/api/availability", controllers.AvailabilityHandler)
 
+	// Authentication Routes
+	http.HandleFunc("/api/auth/register", controllers.RegisterHandler)
+	http.HandleFunc("/api/auth/login", controllers.LoginHandler)
+
 	http.Handle("/", http.FileServer(http.Dir("../frontend")))
 }

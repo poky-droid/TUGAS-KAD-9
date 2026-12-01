@@ -1,6 +1,8 @@
 package data
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"sync"
 
 	"lab-borrow/models"
@@ -51,4 +53,19 @@ var Borrowings = []models.Borrowing{
 		ReturnDate:  "2026-11-20",
 		Status:      "Borrowed",
 	},
+}
+
+var Users = []models.User{
+	{
+		ID:           1,
+		Name:         "Lab Administrator",
+		Email:        "admin@labborrow.com",
+		PasswordSalt: "labborrow-default-salt",
+		PasswordHash: hashSeedPassword("admin123", "labborrow-default-salt"),
+	},
+}
+
+func hashSeedPassword(password, salt string) string {
+	sum := sha256.Sum256([]byte(password + salt))
+	return hex.EncodeToString(sum[:])
 }

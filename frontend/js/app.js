@@ -16,6 +16,79 @@ const viewDetails = {
 const dateToday = new Intl.DateTimeFormat("en", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
 document.querySelector("#today-label").textContent = dateToday.format(new Date());
 
+let authMode = "login";
+const authSessionKey = "labborrow_session";
+
+function showAuthNotice(message = "") {
+  const notice = document.querySelector("#auth-notice");
+  notice.textContent = message;
+  notice.hidden = !message;
+}
+
+function setAuthMode(mode) {
+  authMode = mode;
+  const register = mode === "register";
+  document.querySelectorAll("[data-auth-mode]").forEach((button) => {
+    const active = button.dataset.authMode === mode;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-selected", String(active));
+  });
+  document.querySelectorAll(".auth-register-field").forEach((field) => {
+    field.hidden = !register;
+  });
+  document.querySelector("#auth-name").required = register;
+  document.querySelector("#auth-confirm-password").required = register;
+  document.querySelector("#auth-password").autocomplete = register ? "new-password" : "current-password";
+  document.querySelector("#auth-eyebrow").textContent = register ? "CREATE YOUR ACCOUNT" : "WELCOME BACK";
+  document.querySelector("#auth-title").textContent = register ? "Join LabBorrow" : "Sign in to LabBorrow";
+  document.querySelector("#auth-description").textContent = register
+    ? "Create an account to manage laboratory inventory."
+    : "Access your laboratory inventory workspace.";
+  document.querySelector("#auth-submit").textContent = register ? "Create account" : "Sign in";
+  showAuthNotice();
+}
+
+function setAuthenticated(session) {
+  if (session) localStorage.setItem(authSessionKey, JSON.stringify(session));
+  else localStorage.removeItem(authSessionKey);
+  document.querySelector("#auth-screen").classList.toggle("is-hidden", Boolean(session));
+}
+
+document.querySelectorAll("[data-auth-mode]").forEach((button) => {
+  button.addEventListener("click", () => setAuthMode(button.dataset.authMode));
+});
+
+document.querySelector("#auth-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const payload = Object.fromEntries(new FormData(form).entries());
+  if (authMode === "register" && payload.password !== payload.confirm_password) {
+    showAuthNotice("Passwords do not match.");
+    return;
+  }
+
+  const submit = document.querySelector("#auth-submit");
+  submit.disabled = true;
+  submit.textContent = authMode === "register" ? "Creating account..." : "Signing in...";
+  try {
+    const path = authMode === "register" ? "/api/auth/register" : "/api/auth/login";
+    const user = await api(path, { method: "POST", body: JSON.stringify(payload) });
+    setAuthenticated(user);
+    showAuthNotice();
+  } catch (error) {
+    showAuthNotice(error.message);
+  } finally {
+    submit.disabled = false;
+    submit.textContent = authMode === "register" ? "Create account" : "Sign in";
+  }
+});
+
+document.querySelector("#logout-button").addEventListener("click", () => {
+  setAuthenticated(null);
+  document.querySelector("#auth-form").reset();
+  setAuthMode("login");
+});
+
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, (character) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -283,5 +356,12 @@ document.querySelector("main").addEventListener("click", async (event) => {
     showNotice(error.message);
   }
 });
+
+try {
+  const savedSession = JSON.parse(localStorage.getItem(authSessionKey));
+  setAuthenticated(savedSession?.id ? savedSession : null);
+} catch {
+  setAuthenticated(null);
+}
 
 refreshData();

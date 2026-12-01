@@ -24,3 +24,11 @@ type Borrowing struct {
 	ReturnDate  string `json:"return_date"`
 	Status      string `json:"status"`
 }
+
+type User struct {
+	ID           int    `json:"id"`
+	Name         string `json:"name"`
+	Email        string `json:"email"`
+	PasswordHash string `json:"-"`
+	PasswordSalt string `json:"-"`
+}
