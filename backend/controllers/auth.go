@@ -9,8 +9,8 @@ import (
 	"net/http"
 	"strings"
 
-	"lab-borrow/data"
-	"lab-borrow/models"
+	"lab-borrow/backend/data"
+	"lab-borrow/backend/models"
 )
 
 type authRequest struct {

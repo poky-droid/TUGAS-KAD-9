@@ -5,7 +5,7 @@ import (
 	"encoding/hex"
 	"sync"
 
-	"lab-borrow/models"
+	"lab-borrow/backend/models"
 )
 
 var Mu sync.RWMutex

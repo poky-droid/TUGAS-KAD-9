@@ -1,0 +1,46 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "frontend",
+  "rewrites": [
+    {
+      "source": "/api/equipment",
+      "destination": "/api/index?__route=equipment"
+    },
+    {
+      "source": "/api/equipment/:resource*",
+      "destination": "/api/index?__route=equipment/:resource*"
+    },
+    {
+      "source": "/api/borrowers",
+      "destination": "/api/index?__route=borrowers"
+    },
+    {
+      "source": "/api/borrowers/:resource*",
+      "destination": "/api/index?__route=borrowers/:resource*"
+    },
+    {
+      "source": "/api/borrowings",
+      "destination": "/api/index?__route=borrowings"
+    },
+    {
+      "source": "/api/borrowings/:resource*",
+      "destination": "/api/index?__route=borrowings/:resource*"
+    },
+    {
+      "source": "/api/dashboard",
+      "destination": "/api/index?__route=dashboard"
+    },
+    {
+      "source": "/api/availability",
+      "destination": "/api/index?__route=availability"
+    },
+    {
+      "source": "/api/auth/register",
+      "destination": "/api/index?__route=auth/register"
+    },
+    {
+      "source": "/api/auth/login",
+      "destination": "/api/index?__route=auth/login"
+    }
+  ]
+}

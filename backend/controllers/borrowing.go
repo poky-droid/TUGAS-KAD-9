@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"lab-borrow/data"
-	"lab-borrow/models"
+	"lab-borrow/backend/data"
+	"lab-borrow/backend/models"
 )
 
 func BorrowingHandler(w http.ResponseWriter, r *http.Request) {

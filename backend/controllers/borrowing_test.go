@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"lab-borrow/data"
-	"lab-borrow/models"
+	"lab-borrow/backend/data"
+	"lab-borrow/backend/models"
 )
 
 func resetBorrowingData(t *testing.T) {

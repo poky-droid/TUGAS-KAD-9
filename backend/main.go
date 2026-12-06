@@ -5,13 +5,13 @@ import (
 	"log"
 	"net/http"
 
-	"lab-borrow/routes"
+	"lab-borrow/backend/routes"
 )
 
 func main() {
-	routes.SetupRoutes()
+	handler := routes.NewHandler("../frontend")
 
 	fmt.Println("LabBorrow API running on http://localhost:8080")
 
-	log.Fatal(http.ListenAndServe(":8080", nil))
+	log.Fatal(http.ListenAndServe(":8080", handler))
 }

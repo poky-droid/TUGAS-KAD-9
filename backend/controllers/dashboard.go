@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"lab-borrow/data"
-	"lab-borrow/models"
+	"lab-borrow/backend/data"
+	"lab-borrow/backend/models"
 )
 
 type dashboardSummary struct {

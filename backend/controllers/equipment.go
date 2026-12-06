@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"strings"
 
-	"lab-borrow/data"
-	"lab-borrow/models"
+	"lab-borrow/backend/data"
+	"lab-borrow/backend/models"
 )
 
 func EquipmentHandler(w http.ResponseWriter, r *http.Request) {

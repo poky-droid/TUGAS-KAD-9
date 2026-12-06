@@ -3,29 +3,38 @@ package routes
 import (
 	"net/http"
 
-	"lab-borrow/controllers"
+	"lab-borrow/backend/controllers"
 )
 
-func SetupRoutes() {
+func NewAPIHandler() http.Handler {
+	mux := http.NewServeMux()
+
 	// Equipment Routes
-	http.HandleFunc("/api/equipment", controllers.EquipmentHandler)
-	http.HandleFunc("/api/equipment/", controllers.EquipmentHandler)
+	mux.HandleFunc("/api/equipment", controllers.EquipmentHandler)
+	mux.HandleFunc("/api/equipment/", controllers.EquipmentHandler)
 
 	// Borrower Routes
-	http.HandleFunc("/api/borrowers", controllers.BorrowerHandler)
-	http.HandleFunc("/api/borrowers/", controllers.BorrowerHandler)
+	mux.HandleFunc("/api/borrowers", controllers.BorrowerHandler)
+	mux.HandleFunc("/api/borrowers/", controllers.BorrowerHandler)
 
 	// Borrowing Routes
-	http.HandleFunc("/api/borrowings", controllers.BorrowingHandler)
-	http.HandleFunc("/api/borrowings/", controllers.BorrowingHandler)
+	mux.HandleFunc("/api/borrowings", controllers.BorrowingHandler)
+	mux.HandleFunc("/api/borrowings/", controllers.BorrowingHandler)
 
 	// Summary Routes
-	http.HandleFunc("/api/dashboard", controllers.DashboardHandler)
-	http.HandleFunc("/api/availability", controllers.AvailabilityHandler)
+	mux.HandleFunc("/api/dashboard", controllers.DashboardHandler)
+	mux.HandleFunc("/api/availability", controllers.AvailabilityHandler)
 
 	// Authentication Routes
-	http.HandleFunc("/api/auth/register", controllers.RegisterHandler)
-	http.HandleFunc("/api/auth/login", controllers.LoginHandler)
+	mux.HandleFunc("/api/auth/register", controllers.RegisterHandler)
+	mux.HandleFunc("/api/auth/login", controllers.LoginHandler)
 
-	http.Handle("/", http.FileServer(http.Dir("../frontend")))
+	return mux
+}
+
+func NewHandler(frontendDir string) http.Handler {
+	mux := http.NewServeMux()
+	mux.Handle("/", http.FileServer(http.Dir(frontendDir)))
+	mux.Handle("/api/", NewAPIHandler())
+	return mux
 }
