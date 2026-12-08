@@ -11,6 +11,7 @@ const viewDetails = {
   equipment: ["Equipment", "INVENTORY MANAGEMENT"],
   borrowers: ["Borrowers", "BORROWER DIRECTORY"],
   borrowings: ["Borrowings", "TRANSACTION HISTORY"],
+  team: ["Anggota Kelompok", "PROFIL TIM"],
 };
 
 const dateToday = new Intl.DateTimeFormat("en", { weekday: "short", month: "short", day: "numeric", year: "numeric" });

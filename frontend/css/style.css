@@ -109,6 +109,12 @@ h2 { margin: 0; font-size: 16px; font-weight: 700; }
 .metric > span:last-child { display: block; margin-top: 10px; color: var(--muted); font-size: 10px; }
 .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(250px, .8fr); gap: 13px; margin-top: 16px; }
 .panel { min-width: 0; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); }
+.team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 13px; }
+.team-card { padding: 20px; }
+.team-avatar { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 15px; border-radius: 50%; background: var(--green-soft); color: var(--green-dark); font-size: 13px; font-weight: 700; }
+.team-card h2 { line-height: 1.45; }
+.team-card p { margin: 8px 0 0; color: var(--muted); font-size: 11px; }
+.team-card p strong { color: var(--ink); }
 .recent-panel, .stock-panel, .table-panel { padding: 18px 19px; }
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
 .section-heading .eyebrow { margin-bottom: 6px; }

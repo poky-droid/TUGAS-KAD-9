@@ -65,6 +65,7 @@
         <button class="nav-link" data-view="equipment"><span class="nav-icon">▤</span>Equipment</button>
         <button class="nav-link" data-view="borrowers"><span class="nav-icon">♙</span>Borrowers</button>
         <button class="nav-link" data-view="borrowings"><span class="nav-icon">⇄</span>Borrowings</button>
+        <button class="nav-link" data-view="team"><span class="nav-icon">♧</span>Anggota Kelompok</button>
       </nav>
       <div class="sidebar-bottom">
         <div class="lab-status"><span class="status-dot"></span><span><strong>Lab inventory</strong><small>Local session storage</small></span></div>
@@ -123,6 +124,31 @@
       <section class="page-view" id="borrowings-view" aria-labelledby="page-title" hidden>
         <div class="list-toolbar"><p>Review loans, process returns, and keep transaction history.</p><div class="toolbar-actions"><label class="search-box"><span aria-hidden="true">⌕</span><input id="borrowings-search" type="search" placeholder="Search transactions" aria-label="Search transactions"></label><button class="button button-primary" data-create="borrowing" type="button"><span aria-hidden="true">+</span> New borrowing</button></div></div>
         <section class="panel table-panel"><div class="section-heading"><div><p class="eyebrow">TRANSACTION LOG</p><h2>Borrowing history</h2></div><span class="count-label" id="borrowings-count">0 records</span></div><div class="table-wrap"><table><thead><tr><th>Borrower</th><th>Equipment</th><th>Borrow date</th><th>Due date</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="borrowings-table"></tbody></table></div></section>
+      </section>
+      <section class="page-view" id="team-view" aria-labelledby="page-title" hidden>
+        <div class="list-toolbar"><p>Profil anggota kelompok pengembang LabBorrow.</p></div>
+        <div class="team-grid">
+          <article class="panel team-card">
+            <span class="team-avatar" aria-hidden="true">R</span>
+            <h2>Rendhi</h2>
+            <p>NIM <strong>103112400148</strong></p>
+          </article>
+          <article class="panel team-card">
+            <span class="team-avatar" aria-hidden="true">AM</span>
+            <h2>M. Abdad Mubarok</h2>
+            <p>NIM <strong>103112400166</strong></p>
+          </article>
+          <article class="panel team-card">
+            <span class="team-avatar" aria-hidden="true">Z</span>
+            <h2>Zalfa Athallah Pasha Hermawan</h2>
+            <p>NIM <strong>103112400196</strong></p>
+          </article>
+          <article class="panel team-card">
+            <span class="team-avatar" aria-hidden="true">MR</span>
+            <h2>Muhammad Rizal Sabrul Jamil</h2>
+            <p>NIM <strong>103112400183</strong></p>
+          </article>
+        </div>
       </section>
       <footer class="page-footer"><span>LabBorrow</span><span>Inventory data resets when the server restarts.</span></footer>
     </main>
