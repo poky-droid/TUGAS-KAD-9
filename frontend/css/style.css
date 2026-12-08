@@ -55,7 +55,9 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .auth-brand strong, .auth-brand small { display: block; }
 .auth-brand strong { font-size: 16px; }
 .auth-brand small { margin-top: 3px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: 1.1px; }
-.auth-card { width: min(420px, 100%); padding: 32px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); box-shadow: 0 20px 60px rgb(31 67 51 / 10%); }
+.auth-content { width: min(420px, 100%); }
+.auth-card { width: 100%; padding: 32px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); box-shadow: 0 20px 60px rgb(31 67 51 / 10%); }
+.auth-credit { margin: 14px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; text-align: center; }
 .auth-heading { margin-bottom: 20px; }
 .auth-heading h1 { font-size: 27px; }
 .auth-heading > p:last-child { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
