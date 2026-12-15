@@ -3,6 +3,7 @@ package data
 import (
 	"crypto/sha256"
 	"encoding/hex"
+	"os"
 	"sync"
 
 	"lab-borrow/backend/models"
@@ -61,11 +62,20 @@ var Users = []models.User{
 		Name:         "Lab Administrator",
 		Email:        "admin@labborrow.com",
 		PasswordSalt: "labborrow-default-salt",
-		PasswordHash: hashSeedPassword("admin123", "labborrow-default-salt"),
+		PasswordHash: hashSeedPassword(adminPassword(), "labborrow-default-salt"),
 	},
 }
 
 func hashSeedPassword(password, salt string) string {
 	sum := sha256.Sum256([]byte(password + salt))
 	return hex.EncodeToString(sum[:])
+}
+
+// adminPassword reads the seed admin password from ADMIN_PASSWORD (config via
+// environment), falling back to the development default.
+func adminPassword() string {
+	if value := os.Getenv("ADMIN_PASSWORD"); value != "" {
+		return value
+	}
+	return "admin123"
 }
