@@ -4,14 +4,26 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"os"
 
 	"lab-borrow/backend/routes"
 )
 
+// getenv returns the value of an environment variable, or fallback if it is unset.
+func getenv(key, fallback string) string {
+	if value := os.Getenv(key); value != "" {
+		return value
+	}
+	return fallback
+}
+
 func main() {
-	handler := routes.NewHandler("../frontend")
+	port := getenv("PORT", "8080")
+	frontendDir := getenv("FRONTEND_DIR", "../frontend")
 
-	fmt.Println("LabBorrow API running on http://localhost:8080")
+	handler := routes.NewHandler(frontendDir)
 
-	log.Fatal(http.ListenAndServe(":8080", handler))
+	fmt.Printf("LabBorrow API running on http://localhost:%s\n", port)
+
+	log.Fatal(http.ListenAndServe(":"+port, handler))
 }

@@ -50,3 +50,35 @@ Vercel Functions can restart or run in parallel, so changes and registered
 accounts are not durable or shared between function instances. Use a persistent
 database and production authentication before relying on this deployment for
 real lab data.
+
+## Twelve-Factor App: Codebase, Dependencies, Config
+
+**Codebase.** One codebase tracked in Git (this repository) holds both the
+frontend and the Go backend. The same codebase is deployed to several places
+(Amazon EC2 and Vercel) instead of keeping a separate copy for each.
+
+**Dependencies.** Declared explicitly in `go.mod` (module `lab-borrow`, Go
+1.25.4). The backend uses only the Go standard library, so there are no
+third-party packages to install. To fetch and verify dependencies on a new
+machine, run `go mod download` (or `go mod tidy` after adding a package). The
+frontend is plain HTML, CSS, and JavaScript and has no build dependencies.
+
+**Config.** Settings that change between environments are read from
+environment variables instead of being hard-coded:
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `PORT` | `8080` | Port the server listens on |
+| `FRONTEND_DIR` | `../frontend` | Folder with the static frontend files |
+| `ADMIN_PASSWORD` | `admin123` | Password of the seeded admin account |
+
+For local development, copy the example file and load it before starting:
+
+```sh
+cp .env.example .env
+set -a; source .env; set +a
+bash scripts/start-app.sh
+```
+
+`.env` is ignored by Git. On Vercel, set the same variables under
+**Project Settings > Environment Variables**.
